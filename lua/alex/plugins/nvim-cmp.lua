@@ -9,7 +9,6 @@ vim.pack.add({
 local cmp = require("cmp")
 local auto_select = true
 
--- construite une seule fois, pas à chaque item affiché dans le menu
 local icons = {
 	Class = " ",
 	Color = " ",
@@ -42,7 +41,6 @@ cmp.setup({
 	completion = {
 		completeopt = "menu,menuone,noinsert" .. (auto_select and "" or ",noselect"),
 	},
-	-- groupes standard : le menu suit automatiquement le colorscheme actif
 	window = {
 		completion = cmp.config.window.bordered({
 			winhighlight = "Normal:Pmenu,FloatBorder:FloatBorder,CursorLine:PmenuSel,Search:None",
@@ -58,7 +56,7 @@ cmp.setup({
 		["<C-j>"] = cmp.mapping.select_next_item({ behavior = cmp.SelectBehavior.Insert }),
 		["<C-k>"] = cmp.mapping.select_prev_item({ behavior = cmp.SelectBehavior.Insert }),
 		["<C-Space>"] = cmp.mapping.complete(),
-		["<CR>"] = cmp.mapping.confirm({ select = true }), -- Entrée pour accepter le menu cmp
+		["<CR>"] = cmp.mapping.confirm({ select = true }),
 		["<C-y>"] = cmp.mapping.confirm({ select = true }),
 		["<S-CR>"] = cmp.mapping.confirm({ behavior = cmp.ConfirmBehavior.Replace, select = true }),
 		["<C-CR>"] = function(fallback)
@@ -67,12 +65,11 @@ cmp.setup({
 		end,
 	}),
 	sources = cmp.config.sources({
-		{ name = "nvim_lsp" }, -- LSP (Tailwind, TypeScript, etc.)
+		{ name = "nvim_lsp" },
 		{ name = "path" },
 	}, {
 		{ name = "buffer" },
 	}),
-	-- Copilot fournit le ghost text, pas de source cmp
 	formatting = {
 		format = function(_, item)
 			if icons[item.kind] then
@@ -82,6 +79,6 @@ cmp.setup({
 		end,
 	},
 	experimental = {
-		ghost_text = false, -- le ghost text vient de Copilot
+		ghost_text = false,
 	},
 })

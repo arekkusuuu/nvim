@@ -1,18 +1,5 @@
--- Collage depuis le presse-papier système (macOS).
---
--- Deux consommateurs se partagent ce module, et surtout se partagent la même
--- règle de destination :
---   * img-clip  (<leader>pi) pour les données image
---   * paste_files (<leader>pf) pour les fichiers et dossiers du Finder
---
--- Une copie Finder ne met aucun pixel dans le presse-papier, seulement des
--- références `public.file-url`. `pbpaste` ne sait pas les lire : il faut passer
--- par NSPasteboard, d'où l'aller-retour osascript/JXA ci-dessous.
-
 local M = {}
 
--- Chemins de fichiers présents dans le presse-papier.
--- Renvoie une liste (éventuellement vide), ou nil si la lecture a échoué.
 local function clipboard_files()
 	if vim.fn.has("mac") ~= 1 then
 		return {}
@@ -42,7 +29,6 @@ function run() {
 	return decoded
 end
 
--- Dossier pointé par le nœud sous le curseur dans nvim-tree, sinon nil.
 local function tree_dir()
 	local ok, api = pcall(require, "nvim-tree.api")
 	if not ok then
@@ -58,21 +44,14 @@ local function tree_dir()
 	return node.absolute_path
 end
 
--- Sous-dossier de dépôt, relatif : vault ou assets/.
 local function assets_subdir()
 	return vim.fn.getcwd():match("sethVault") and "Archives/All-Vault-Images/" or "assets"
 end
 
--- Destination telle que la veut img-clip. Doit rester RELATIVE hors nvim-tree :
--- un chemin absolu ici court-circuite use_absolute_path=false et le lien inséré
--- devient absolu.
 function M.img_dir_path()
 	return tree_dir() or assets_subdir()
 end
 
--- Même destination, mais en absolu, parce que `cp` l'exige. On résout comme
--- img-clip le ferait avec relative_to_current_file, pour que fichiers et images
--- atterrissent bien au même endroit.
 local function target_dir()
 	local from_tree = tree_dir()
 	if from_tree then
@@ -88,7 +67,6 @@ local function target_dir()
 	return vim.fs.normalize(base .. "/" .. assets_subdir())
 end
 
--- Ne jamais écraser : `photo.png` déjà pris devient `photo-1.png`.
 local function unique_path(dir, name)
 	local candidate = dir .. "/" .. name
 	if vim.uv.fs_lstat(candidate) == nil then
@@ -108,7 +86,6 @@ local function unique_path(dir, name)
 	end
 end
 
--- <leader>pf : copie les fichiers/dossiers du presse-papier dans le dossier cible.
 function M.paste_files()
 	local files = clipboard_files()
 
@@ -128,7 +105,6 @@ function M.paste_files()
 
 	local pasted, failed = {}, {}
 	for _, src in ipairs(files) do
-		-- copier un dossier dans lui-même partirait en récursion infinie
 		if vim.fs.normalize(dir):find(vim.fs.normalize(src), 1, true) == 1 then
 			table.insert(failed, vim.fs.basename(src) .. " (dossier cible)")
 		else
@@ -147,7 +123,6 @@ function M.paste_files()
 		pcall(api.tree.reload)
 	end
 
-	-- Hors nvim-tree, on insère le chemin relatif comme le fait img-clip
 	if #pasted > 0 and vim.bo.modifiable and vim.bo.filetype ~= "NvimTree" then
 		local here = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":h")
 		local lines = {}

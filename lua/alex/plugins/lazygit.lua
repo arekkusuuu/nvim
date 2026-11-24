@@ -3,8 +3,6 @@ vim.pack.add({
 	"https://github.com/nvim-lua/plenary.nvim",
 })
 
--- appelé par lazygit (os.edit) avant de quitter ; le fichier est ouvert
--- une fois la fenêtre flottante fermée, dans la fenêtre d'origine
 local pending
 _G.LazygitEdit = function(file, line)
 	pending = { file = file, line = line }

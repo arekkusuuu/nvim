@@ -5,7 +5,6 @@ vim.pack.add({
 
 local lualine = require("lualine")
 
--- nom du dossier courant, pour la statusline de nvim-tree
 local tree_folder = {
 	function()
 		return vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
@@ -13,8 +12,6 @@ local tree_folder = {
 	icon = "󰉋",
 }
 
--- formateur conform qui tournera à la sauvegarde. Mis en cache par buffer : le calcul
--- (~0,6 ms, cherche les configs biome/oxfmt) se referait à chaque rafraîchissement
 local function formatter()
 	if vim.b.formatter == nil then
 		local names = vim.tbl_map(function(f)
@@ -30,13 +27,10 @@ vim.api.nvim_create_autocmd({ "BufEnter", "FileType", "BufWritePost" }, {
 	end,
 })
 
--- theme = "auto" : lualine suit le colorscheme actif
 lualine.setup({
 	options = {
 		theme = "auto",
 	},
-	-- statusline dédiée pour la fenêtre nvim-tree : nom du dossier courant,
-	-- + la branche git seulement quand l'arbre a le focus
 	extensions = {
 		{
 			filetypes = { "NvimTree" },
@@ -45,10 +39,8 @@ lualine.setup({
 				lualine_b = {
 					{
 						"branch",
-						-- tronque la branche pour qu'elle tienne dans la largeur de l'arbre
 						fmt = function(str)
 							local folder = vim.fn.fnamemodify(vim.fn.getcwd(), ":t")
-							-- ~11 colonnes prises par les icônes, paddings et séparateurs
 							local max = vim.api.nvim_win_get_width(0) - vim.fn.strdisplaywidth(folder) - 11
 							if max < 5 then
 								return ""
@@ -68,7 +60,6 @@ lualine.setup({
 	},
 	sections = {
 		lualine_x = {
-			-- noice masque « recording @q » : sans ça, rien n'indique qu'une macro s'enregistre
 			{
 				function()
 					return require("noice").api.status.mode.get()
@@ -78,9 +69,7 @@ lualine.setup({
 				end,
 				color = "WarningMsg",
 			},
-			-- serveurs LSP attachés, avec un spinner pendant l'indexation
 			{ "lsp_status", ignore_lsp = { "copilot" } },
-			-- conform est chargé à la première ouverture de fichier
 			{
 				formatter,
 				icon = "\u{f0262}",
@@ -88,7 +77,6 @@ lualine.setup({
 					return package.loaded.conform ~= nil
 				end,
 			},
-			-- encodage et fins de ligne seulement quand ils sortent de l'ordinaire (latin1, CRLF…)
 			{
 				"encoding",
 				cond = function()

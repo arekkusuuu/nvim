@@ -3,9 +3,6 @@ vim.pack.add({
 	"https://github.com/kevinhwang91/promise-async",
 })
 
--- Pli fermé : « function foo() { ⋯ }        12 lines », la ligne colorée comme le code et le
--- nombre de lignes en gris, calé à droite. La dernière ligne n'est ajoutée que si elle ferme
--- le bloc (}, ), end, </div>…)
 local closers = { "^[%)%]}]", "^end%f[^%w_]", "^</" }
 
 local function fold_text(virt_text, lnum, end_lnum, width, truncate, ctx)
@@ -55,12 +52,9 @@ require("ufo").setup({
 	end,
 	open_fold_hl_timeout = 0,
 	fold_virt_text_handler = fold_text,
-	enable_get_fold_virt_text = true, -- fournit ctx.get_fold_virt_text à fold_text
+	enable_get_fold_virt_text = true,
 })
 
--- pas de bande de fond sur les plis fermés : le chevron de la statuscolumn et le ⋯ suffisent.
--- nvim peint la ligne avec Folded, ufo avec UfoFoldedBg. Après le setup d'ufo, pour passer
--- après son propre autocmd ColorScheme qui recalcule UfoFoldedBg
 local function no_fold_band()
 	local folded = vim.api.nvim_get_hl(0, { name = "Folded", link = false })
 	folded.bg = nil

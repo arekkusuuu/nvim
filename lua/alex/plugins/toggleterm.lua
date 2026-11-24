@@ -71,7 +71,6 @@ vim.api.nvim_create_autocmd("TermOpen", {
 	callback = set_terminal_keymaps,
 })
 
--- Normal mode only: an insert/terminal mapping on <leader>tt would fire on every typed " tt"
 vim.keymap.set("n", "<leader>tt", '<cmd>execute v:count . "ToggleTerm"<CR>', { desc = "Toggle terminal" })
 vim.keymap.set("n", "<leader>t1", "<cmd>1ToggleTerm<CR>", { desc = "Toggle terminal 1" })
 vim.keymap.set("n", "<leader>t2", "<cmd>2ToggleTerm<CR>", { desc = "Toggle terminal 2" })

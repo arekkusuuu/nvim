@@ -51,7 +51,6 @@ local function has_oxlint_config()
 	return has_config({ ".oxlintrc.json" })
 end
 
--- eslint is handled by the eslint LSP; nvim-lint covers biome and oxlint for JS/TS
 local function get_js_linters()
 	local linters = {}
 	if has_oxlint_config() then
@@ -82,7 +81,6 @@ local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {
 	group = lint_augroup,
 	callback = function()
-		-- Decide biome vs nothing per buffer, so the choice follows the project
 		if js_filetypes[vim.bo.filetype] then
 			lint.try_lint(get_js_linters())
 		else

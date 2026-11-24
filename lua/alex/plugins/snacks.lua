@@ -5,24 +5,9 @@ vim.pack.add({
 require("snacks").setup({
 	dashboard = { enabled = false },
 	image = { enabled = true },
-	-- signes et marques à gauche des numéros, plis et git à droite
 	statuscolumn = { enabled = true, folds = { open = true } },
 })
 
--- snacks.image doesn't re-render a standalone image buffer when you leave
--- and come back (update() dedups on unchanged window state while the
--- terminal already cleared the image). Re-attach to force a redraw.
---
--- Crucially, only do this on a *real* re-entry, never on the first open:
--- re-attaching mid-first-conversion aborts the in-flight `magick` job and
--- can deadlock snacks' conversion queue. On re-entry the image is already
--- converted (disk cache), so this redraws without spawning any process.
--- snacks.image also renders images inline in *documents*, for every language
--- it ships a treesitter query for (html, css, jsx/tsx, vue, svelte...).
--- That's welcome in markdown, but in code buffers an `<img src="...">`
--- explodes into a full-size preview mid-file. doc.attach() bails on a buffer
--- already flagged as attached, and snacks schedules its own attach from
--- FileType, so setting the flag synchronously here wins the race.
 local no_doc_images = {
 	html = true,
 	css = true,

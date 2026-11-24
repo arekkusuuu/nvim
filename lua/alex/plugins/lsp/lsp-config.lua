@@ -7,8 +7,6 @@ vim.pack.add({
 
 require("lsp-file-operations").setup()
 
--- Neovim détecte les fichiers compose comme du simple yaml : sans ce filetype,
--- docker_compose_language_service ne s'attache jamais
 vim.filetype.add({
 	pattern = {
 		[".*/compose%.ya?ml"] = "yaml.docker-compose",
@@ -20,7 +18,6 @@ vim.filetype.add({
 
 local keymap = vim.keymap
 
--- telescope n'est chargé qu'après le premier affichage : require au moment de l'appel
 local function builtin(picker)
 	return function()
 		require("telescope.builtin")[picker]()
@@ -45,9 +42,6 @@ vim.diagnostic.config({
 	float = { border = "rounded", source = true, wrap = true, max_width = 80 },
 })
 
--- Commun à tous les serveurs. Les keymaps passent par LspAttach plutôt que par un
--- on_attach par serveur, qui écrasait celui de lspconfig (:ClangdSwitchSourceHeader,
--- :LspEslintFixAll, :LspPyrightOrganizeImports…)
 vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
 
 local eslint_fix_group = vim.api.nvim_create_augroup("alex-eslint-fix", { clear = true })
@@ -62,7 +56,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		local bufnr = event.buf
 		local opts = { noremap = true, silent = true, buffer = bufnr }
 
-		-- Le formatage est géré uniquement par conform.nvim
 		client.server_capabilities.documentFormattingProvider = false
 		client.server_capabilities.documentRangeFormattingProvider = false
 
@@ -80,7 +73,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 
 		keymap.set("n", "gD", vim.lsp.buf.declaration, opts)
-		-- sur un pli fermé : aperçu de son contenu (nvim-ufo), sinon la doc LSP
 		keymap.set("n", "K", function()
 			local ok, ufo = pcall(require, "ufo")
 			if not (ok and ufo.peekFoldedLinesUnderCursor()) then
@@ -89,16 +81,12 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end, opts)
 		keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
 		keymap.set({ "n", "v" }, "<leader>vca", vim.lsp.buf.code_action, opts)
-		-- Nvim 0.12 fournit :lsp, et lspconfig ne crée alors plus :LspRestart
 		keymap.set("n", "<leader>rs", "<cmd>lsp restart<CR>", opts)
 
-		-- yamlls (schéma compose de SchemaStore) propose déjà toutes ces clés : sans
-		-- ça, chacune apparaît en double dans le menu. Hover et diagnostics restent
 		if client.name == "docker_compose_language_service" then
 			client.server_capabilities.completionProvider = nil
 		end
 
-		-- Auto-fix eslint à la sauvegarde (le formatage reste à conform)
 		if client.name == "eslint" then
 			vim.api.nvim_clear_autocmds({ group = eslint_fix_group, buffer = bufnr })
 			vim.api.nvim_create_autocmd("BufWritePre", {
@@ -109,9 +97,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		end
 	end,
 })
-
--- root_dir et filetypes sont laissés à lspconfig quand ses défauts conviennent :
--- un vim.fs.root(0, …) ici n'était calculé qu'une fois, pour le premier buffer
 
 vim.lsp.config("clangd", {
 	cmd = {
@@ -145,16 +130,13 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
--- astro-language-server embarque typescript et @astrojs/ts-plugin
 local astro_ls_dir = vim.fn.stdpath("data") .. "/mason/packages/astro-language-server"
 
 vim.lsp.config("ts_ls", {
 	init_options = {
 		hostInfo = "neovim",
 		maxTsServerMemory = 4096,
-		-- propose les alias de tsconfig (paths) plutôt que les imports relatifs
 		preferences = { importModuleSpecifierPreference = "non-relative" },
-		-- sans ce plugin, tsserver ne résout pas les imports de .astro depuis un .ts
 		plugins = {
 			{ name = "@astrojs/ts-plugin", location = astro_ls_dir },
 		},
@@ -164,8 +146,6 @@ vim.lsp.config("ts_ls", {
 vim.lsp.config("astro", {
 	before_init = function(_, config)
 		local tsdk = require("lspconfig.util").get_typescript_server_path(config.root_dir)
-		-- TS absent du projet, ou TS 7 qui ne fournit plus tsserverlibrary.js :
-		-- dans les deux cas le serveur refuse de démarrer
 		if not vim.uv.fs_stat(tsdk .. "/tsserverlibrary.js") then
 			tsdk = astro_ls_dir .. "/node_modules/typescript/lib"
 		end
@@ -175,7 +155,6 @@ vim.lsp.config("astro", {
 
 vim.lsp.config("angularls", {
 	root_markers = { "angular.json" },
-	-- sans ça, ngserver est lancé sur chaque fichier TS hors projet Angular
 	workspace_required = true,
 })
 
@@ -232,8 +211,6 @@ vim.lsp.config("tailwindcss", {
 	},
 })
 
--- Catalogues SchemaStore (~3 ms à construire) : calculés au démarrage du serveur,
--- pas à chaque ouverture de fichier
 vim.lsp.config("jsonls", {
 	settings = {
 		json = { validate = { enable = true } },
@@ -273,8 +250,6 @@ vim.lsp.config("yamlls", {
 			validate = true,
 			hover = true,
 			completion = true,
-			-- catalogue SchemaStore fourni par schemastore.nvim (compose, GitHub Actions,
-			-- GitLab CI…) plutôt que téléchargé par le serveur
 			schemaStore = { enable = false, url = "" },
 			schemas = {
 				kubernetes = {
@@ -304,8 +279,6 @@ vim.lsp.config("yamlls", {
 	end,
 })
 
--- taplo 0.10 ne sait plus lire le catalogue SchemaStore (format changé) : sans
--- association explicite, aucune complétion dans Cargo.toml / pyproject.toml
 vim.lsp.config("taplo", {
 	settings = {
 		evenBetterToml = {

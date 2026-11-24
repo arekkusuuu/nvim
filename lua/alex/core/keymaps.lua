@@ -8,25 +8,20 @@ keymap.set("i", "jk", "<ESC>", { desc = "Exit insert mode with jk" })
 
 keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "Clear search highlights" })
 
--- coller les fichiers/dossiers copiés dans le Finder vers le dossier sous le
--- curseur dans nvim-tree, sinon à côté du fichier courant
 keymap.set("n", "<leader>pf", function()
 	require("alex.utils.paste").paste_files()
 end, { desc = "Paste files/folders from system clipboard" })
 keymap.set("n", "<Esc>", ":nohlsearch<CR>", { desc = "Clear search", silent = true })
 
--- duplicate line / selection below
 vim.keymap.set("n", "<leader>y", ":co.<CR>", { desc = "Duplicate line below", silent = true })
 vim.keymap.set("v", "<leader>y", ":co '><CR>gv", { desc = "Duplicate selection below", silent = true })
 
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv", { desc = "moves lines down in visual selection", silent = true })
 vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv", { desc = "moves lines up in visual selection", silent = true })
 
--- increment/decrement numbers
 keymap.set("n", "<leader>+", "<C-a>", { desc = "Increment number" })
 keymap.set("n", "<leader>-", "<C-x>", { desc = "Decrement number" })
 
--- window management
 keymap.set("n", "<leader>sv", "<C-w>v", { desc = "Split window vertically" })
 keymap.set("n", "<leader>sh", "<C-w>s", { desc = "Split window horizontally" })
 keymap.set("n", "<leader>se", "<C-w>=", { desc = "Make splits equal size" })
@@ -41,7 +36,6 @@ keymap.set("n", "<leader>tf", "<cmd>tabnew %<CR>", { desc = "Open current buffer
 vim.keymap.set("v", "<", "<gv", opts)
 vim.keymap.set("v", ">", ">gv", opts)
 
--- Hightlight yanking
 vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight when yanking (copying) text",
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),

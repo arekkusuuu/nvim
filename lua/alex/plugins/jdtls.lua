@@ -5,8 +5,6 @@ vim.pack.add({
 	"https://github.com/hrsh7th/cmp-nvim-lsp",
 })
 
--- Au premier buffer java (ft = "java" sous lazy.nvim) : $MASON n'existe qu'après
--- mason.setup(), et hors projet java rien ne doit démarrer
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "java",
 	once = true,
@@ -23,7 +21,6 @@ vim.api.nvim_create_autocmd("FileType", {
 			return
 		end
 
-		-- Debug + test bundles (loaded only if installed via mason)
 		local bundles = {}
 		vim.list_extend(
 			bundles,
@@ -38,7 +35,6 @@ vim.api.nvim_create_autocmd("FileType", {
 			vim.split(vim.fn.glob(mason .. "/java-test/extension/server/*.jar"), "\n", { trimempty = true })
 		)
 
-		-- jdtls ships per-OS/arch configuration dirs (config_mac_arm, config_linux, …)
 		local os_config = (function()
 			if vim.fn.has("win32") == 1 then
 				return "config_win"
@@ -51,14 +47,11 @@ vim.api.nvim_create_autocmd("FileType", {
 		local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
 		local on_attach = function(client, bufnr)
-			-- Formatting is handled exclusively by conform.nvim
 			client.server_capabilities.documentFormattingProvider = false
 			client.server_capabilities.documentRangeFormattingProvider = false
 
 			local opts = { noremap = true, silent = true, buffer = bufnr }
 			local builtin = require("telescope.builtin")
-			-- Navigation keymaps, kept consistent with lsp-config.lua (jdtls is
-			-- started by nvim-jdtls, so it doesn't share that on_attach).
 			vim.keymap.set("n", "gd", builtin.lsp_definitions, opts)
 			vim.keymap.set("n", "gR", builtin.lsp_references, opts)
 			vim.keymap.set("n", "gi", builtin.lsp_implementations, opts)
@@ -72,7 +65,6 @@ vim.api.nvim_create_autocmd("FileType", {
 			require("jdtls.dap").setup_dap_main_class_configs()
 		end
 
-		-- Built per-buffer so each project gets its own root_dir + workspace
 		local function start_jdtls()
 			local root_dir =
 				vim.fs.root(0, { "pom.xml", "build.gradle", "build.gradle.kts", "mvnw", "gradlew", ".git" })
@@ -129,7 +121,6 @@ vim.api.nvim_create_autocmd("FileType", {
 			})
 		end
 
-		-- Attach to future java buffers, and to the one that triggered loading
 		vim.api.nvim_create_autocmd("FileType", {
 			pattern = "java",
 			callback = start_jdtls,

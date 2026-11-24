@@ -1,6 +1,3 @@
--- Colorschemes disponibles. Tous sont ajoutés au démarrage pour apparaître
--- dans la complétion de :colorscheme <Tab>.
--- La sélection/persistance est dans alex.utils.colorscheme.
 vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim",
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
@@ -13,8 +10,6 @@ vim.pack.add({
 	"https://github.com/rebelot/kanagawa.nvim",
 })
 
--- Le setup() d'un thème n'est lancé qu'avant son premier :colorscheme (ColorSchemePre) :
--- configurer les 8 thèmes au démarrage coûtait ~4 ms pour un seul affiché
 local function on_load(pattern, setup)
 	vim.api.nvim_create_autocmd("ColorSchemePre", { pattern = pattern, once = true, callback = setup })
 end
@@ -28,26 +23,26 @@ end)
 
 on_load("catppuccin*", function()
 	require("catppuccin").setup({
-		flavour = "macchiato", -- latte, frappe, macchiato, mocha, auto
-		background = { -- utilisé quand flavour = "auto" (:h background)
+		flavour = "macchiato",
+		background = {
 			light = "latte",
 			dark = "mocha",
 		},
-		transparent_background = false, -- désactive la couleur de fond
+		transparent_background = false,
 		float = {
-			transparent = false, -- fenêtres flottantes transparentes
-			solid = false, -- style "solid" pour les bordures (voir :h winborder)
+			transparent = false,
+			solid = false,
 		},
-		term_colors = false, -- définit g:terminal_color_*
+		term_colors = false,
 		dim_inactive = {
-			enabled = false, -- assombrit les fenêtres inactives
+			enabled = false,
 			shade = "dark",
 			percentage = 0.15,
 		},
 		no_italic = false,
 		no_bold = false,
 		no_underline = false,
-		styles = { -- styles des groupes généraux (:h highlight-args)
+		styles = {
 			comments = { "italic" },
 			conditionals = { "italic" },
 			loops = {},
@@ -61,7 +56,7 @@ on_load("catppuccin*", function()
 			types = {},
 			operators = {},
 		},
-		lsp_styles = { -- styles des diagnostics LSP (:h lsp-highlight)
+		lsp_styles = {
 			virtual_text = {
 				errors = { "italic" },
 				hints = { "italic" },
@@ -82,8 +77,6 @@ on_load("catppuccin*", function()
 		},
 		color_overrides = {},
 		custom_highlights = {},
-		-- détecte automatiquement les plugins installés via vim.pack
-		-- (cmp, gitsigns, nvim-tree, telescope, treesitter, which-key, noice, ufo, …)
 		auto_integrations = true,
 	})
 end)
@@ -97,14 +90,14 @@ end)
 
 on_load("gruvbox", function()
 	require("gruvbox").setup({
-		contrast = "", -- "hard", "soft" ou "" (défaut)
+		contrast = "",
 		transparent_mode = false,
 	})
 end)
 
 on_load("rose-pine*", function()
 	require("rose-pine").setup({
-		variant = "main", -- main, moon, dawn
+		variant = "main",
 		styles = { transparency = false },
 	})
 end)
@@ -125,6 +118,6 @@ end)
 on_load("kanagawa*", function()
 	require("kanagawa").setup({
 		transparent = false,
-		theme = "wave", -- wave, dragon, lotus
+		theme = "wave",
 	})
 end)

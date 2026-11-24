@@ -3,9 +3,6 @@ vim.pack.add({
 })
 
 require("img-clip").setup({
-	-- Pasting from nvim-tree only saves the image to the folder under the
-	-- cursor; the tree buffer isn't modifiable, so skip markup insertion there
-	-- (empty template makes img-clip a no-op on insertion). Avoids E21.
 	filetypes = {
 		NvimTree = { template = "" },
 	},
@@ -25,8 +22,6 @@ require("img-clip").setup({
 		embed_image_as_base64 = false,
 		max_base64_size = 10,
 
-		-- destination partagée avec <leader>pf (voir lua/alex/utils/paste.lua),
-		-- pour que les images et les fichiers collés atterrissent au même endroit
 		dir_path = function()
 			return require("alex.utils.paste").img_dir_path()
 		end,
