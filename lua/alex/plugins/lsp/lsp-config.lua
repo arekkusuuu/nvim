@@ -143,6 +143,32 @@ vim.lsp.config("ts_ls", {
 	},
 })
 
+-- TypeScript 7 (native) ships no tsserver: its projects get `tsc --lsp`, the others ts_ls.
+local function native_typescript(bufnr)
+	local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
+	local modules = vim.fs.find("node_modules", { path = dir, upward = true, type = "directory" })[1]
+	local ok, pkg = pcall(vim.fn.readfile, (modules or "") .. "/typescript/package.json")
+	local version = ok and vim.version.parse(vim.json.decode(table.concat(pkg)).version)
+	return version and version.major >= 7 or false
+end
+for name, native in pairs({ ts_ls = false, tsc = true }) do
+	local root_dir = vim.lsp.config[name].root_dir
+	vim.lsp.config(name, {
+		root_dir = function(bufnr, on_dir)
+			if native_typescript(bufnr) == native then
+				root_dir(bufnr, on_dir)
+			end
+		end,
+	})
+end
+vim.lsp.config("tsc", {
+	-- lspconfig's own cmd falls back to the global tsc: its binary cache is not shared with root_dir.
+	cmd = function(dispatchers, config)
+		local bin = vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsc")
+		return vim.lsp.rpc.start({ vim.fn.executable(bin) == 1 and bin or "tsc", "--lsp", "--stdio" }, dispatchers)
+	end,
+})
+
 vim.lsp.config("astro", {
 	before_init = function(_, config)
 		local tsdk = require("lspconfig.util").get_typescript_server_path(config.root_dir)
@@ -163,6 +189,20 @@ vim.lsp.config("html", {
 })
 
 vim.lsp.config("tailwindcss", {
+	-- lspconfig falls back to `.git` (Tailwind v4 has no config file), so it attached to every repo.
+	root_dir = function(bufnr, on_dir)
+		local fname = vim.api.nvim_buf_get_name(bufnr)
+		local markers = require("lspconfig.util").insert_package_json({
+			"tailwind.config.js",
+			"tailwind.config.cjs",
+			"tailwind.config.mjs",
+			"tailwind.config.ts",
+		}, "tailwindcss", fname)
+		local root = vim.fs.root(bufnr, markers)
+		if root then
+			on_dir(root)
+		end
+	end,
 	filetypes = {
 		"html",
 		"htmlangular",
@@ -296,6 +336,7 @@ vim.lsp.enable({
 	"clangd",
 	"lua_ls",
 	"ts_ls",
+	"tsc",
 	"eslint",
 	"angularls",
 	"html",
