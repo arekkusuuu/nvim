@@ -37,3 +37,8 @@ opt.foldlevelstart = 99
 opt.fillchars = { eob = " ", fold = " ", foldopen = "\u{f47c}", foldclose = "\u{f460}", foldsep = " ", diff = "╱" }
 
 opt.showmode = false
+
+opt.laststatus = 3
+opt.pumheight = 12
+opt.cursorlineopt = "number"
+opt.smoothscroll = true

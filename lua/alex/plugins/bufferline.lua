@@ -8,6 +8,11 @@ require("bufferline").setup({
 		mode = "tabs",
 		diagnostics = "nvim_lsp",
 		themable = false,
+		always_show_bufferline = false,
+		separator_style = { "", "" },
+		indicator = { style = "none" },
+		show_buffer_close_icons = false,
+		show_close_icon = false,
 		custom_filter = function(buf)
 			return vim.bo[buf].filetype ~= "NvimTree"
 		end,

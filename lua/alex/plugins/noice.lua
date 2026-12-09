@@ -7,9 +7,12 @@ vim.pack.add({
 require("notify").setup({
 	max_width = 40,
 	max_height = 3,
+	render = "wrapped-compact",
+	stages = "fade",
 })
 
 require("noice").setup({
+	cmdline = { view = "cmdline" },
 	lsp = {
 		override = {
 			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
@@ -27,6 +30,10 @@ require("noice").setup({
 				event = "notify",
 				find = "No information available",
 			},
+			opts = { skip = true },
+		},
+		{
+			filter = { event = "msg_show", find = "written" },
 			opts = { skip = true },
 		},
 	},
