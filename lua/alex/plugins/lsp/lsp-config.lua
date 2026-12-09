@@ -351,4 +351,5 @@ vim.lsp.enable({
 	"taplo",
 	"terraformls",
 	"astro",
+	"marksman",
 })

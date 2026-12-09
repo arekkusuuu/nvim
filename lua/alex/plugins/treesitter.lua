@@ -20,7 +20,6 @@ require("nvim-treesitter").install({
 	"javascript",
 	"typescript",
 	"tsx",
-	"go",
 	"yaml",
 	"html",
 	"css",

@@ -9,7 +9,6 @@ conform.setup({
 		lua = { "stylua" },
 		python = { "ruff_organize_imports", "ruff_format" },
 		rust = { "rustfmt" },
-		go = { "goimports", "gofumpt" },
 		java = { "google-java-format" },
 		javascript = { "biome", "oxfmt", "prettierd", stop_after_first = true },
 		typescript = { "biome", "oxfmt", "prettierd", stop_after_first = true },

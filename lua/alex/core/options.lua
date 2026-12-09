@@ -14,6 +14,7 @@ opt.expandtab = true
 opt.autoindent = true
 
 opt.wrap = false
+opt.undofile = true
 
 opt.ignorecase = true
 opt.smartcase = true

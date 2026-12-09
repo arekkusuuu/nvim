@@ -13,6 +13,7 @@ vim.api.nvim_create_autocmd("PackChanged", {
 local file, ui = { "BufReadPre", "BufNewFile" }, { "UIEnter" }
 local deferred = {
 	conform = file,
+	diffview = ui,
 	["git-signs"] = file,
 	linting = file,
 	["lsp-config"] = file,
