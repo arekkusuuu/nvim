@@ -49,8 +49,29 @@ require("snacks").setup({
 			{ section = "keys", gap = 1 },
 		},
 	},
+	-- Small popups look like blink's menu: no border, NormalFloat bg, next to the cursor.
+	styles = { input = { border = "none", relative = "cursor", row = 1, col = 0, title_pos = "left" } },
 	picker = {
 		ui_select = true,
+		layouts = {
+			select = {
+				hidden = { "preview" },
+				layout = {
+					backdrop = false,
+					relative = "cursor",
+					row = 1,
+					col = 0,
+					width = 60,
+					min_width = 40,
+					height = 0.4,
+					min_height = 2,
+					box = "vertical",
+					border = "none",
+					{ win = "input", height = 1, border = "none" },
+					{ win = "list", border = "none" },
+				},
+			},
+		},
 		sources = {
 			files = {
 				hidden = true,

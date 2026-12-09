@@ -38,7 +38,7 @@ vim.diagnostic.config({
 	underline = true,
 	update_in_insert = false,
 	severity_sort = true,
-	float = { border = "rounded", source = true, wrap = true, max_width = 80 },
+	float = { border = "none", source = true, wrap = true, max_width = 80 },
 })
 
 vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
