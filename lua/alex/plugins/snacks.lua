@@ -89,6 +89,28 @@ require("snacks").setup({
 					end
 					local pending = _G.LazygitPending
 					_G.LazygitPending = nil
+					-- lazygit gives paths relative to the repo root, not to nvim's cwd.
+					local root = vim.fs.root(vim.fn.getcwd(), ".git") or vim.fn.getcwd()
+					if not vim.startswith(pending.file, "/") then
+						pending.file = vim.fs.joinpath(root, pending.file)
+					end
+					if vim.fn.filereadable(pending.file) == 0 then
+						vim.notify(pending.file .. " no longer exists (deleted in the working tree)", vim.log.levels.WARN)
+						return
+					end
+					-- From the tree, open in a file window, or in a new split right of the tree.
+					if vim.bo.filetype == "NvimTree" then
+						local target = vim.iter(vim.api.nvim_tabpage_list_wins(0)):find(function(w)
+							local b = vim.api.nvim_win_get_buf(w)
+							return vim.api.nvim_win_get_config(w).relative == "" and vim.bo[b].filetype ~= "NvimTree"
+						end)
+						if target then
+							vim.api.nvim_set_current_win(target)
+						else
+							vim.cmd("botright vsplit")
+							pcall(require("nvim-tree.api").tree.resize)
+						end
+					end
 					vim.cmd.edit(vim.fn.fnameescape(pending.file))
 					if pending.line then
 						vim.cmd(tostring(pending.line))
