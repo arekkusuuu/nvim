@@ -1,9 +1,7 @@
 vim.api.nvim_create_autocmd("PackChanged", {
 	callback = function(ev)
 		local name, kind = ev.data.spec.name, ev.data.kind
-		if name == "telescope-fzf-native.nvim" and kind ~= "delete" then
-			vim.system({ "make" }, { cwd = ev.data.path }):wait()
-		elseif name == "nvim-treesitter" and kind == "update" then
+		if name == "nvim-treesitter" and kind == "update" then
 			if not ev.data.active then
 				vim.cmd.packadd("nvim-treesitter")
 			end
@@ -16,15 +14,14 @@ local file, ui = { "BufReadPre", "BufNewFile" }, { "UIEnter" }
 local deferred = {
 	conform = file,
 	["git-signs"] = file,
-	["indent-blankline"] = file,
 	linting = file,
 	["lsp-config"] = file,
 	treesitter = file,
 	autopairs = ui,
 	colorizer = ui,
 	copilot = ui,
-	dressing = ui,
 	["image-support"] = ui,
+	modicator = ui,
 	noice = ui,
 	["nvim-cmp"] = ui,
 	["nvim-ts-autotag"] = ui,
@@ -32,9 +29,7 @@ local deferred = {
 	["render-markdown"] = ui,
 	substitute = ui,
 	surround = ui,
-	telescope = ui,
 	["todo-comments"] = ui,
-	toggleterm = ui,
 	trouble = ui,
 	wilder = ui,
 }

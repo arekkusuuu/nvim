@@ -20,7 +20,7 @@ local keymap = vim.keymap
 
 local function builtin(picker)
 	return function()
-		require("telescope.builtin")[picker]()
+		Snacks.picker[picker]()
 	end
 end
 

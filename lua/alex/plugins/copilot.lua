@@ -31,7 +31,7 @@ require("copilot").setup({
 		hgcommit = false,
 		svn = false,
 		cvs = false,
-		TelescopePrompt = false,
+		snacks_picker_input = false,
 		["."] = false,
 	},
 })

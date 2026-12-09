@@ -51,7 +51,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			client.server_capabilities.documentRangeFormattingProvider = false
 
 			local opts = { noremap = true, silent = true, buffer = bufnr }
-			local builtin = require("telescope.builtin")
+			local builtin = Snacks.picker
 			vim.keymap.set("n", "gd", builtin.lsp_definitions, opts)
 			vim.keymap.set("n", "gR", builtin.lsp_references, opts)
 			vim.keymap.set("n", "gi", builtin.lsp_implementations, opts)

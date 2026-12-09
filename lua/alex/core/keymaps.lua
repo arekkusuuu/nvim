@@ -43,3 +43,13 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 		vim.hl.on_yank({ higroup = "Visual" })
 	end,
 })
+
+vim.keymap.set("n", "gx", function()
+	local line = vim.api.nvim_get_current_line()
+	local url = line:match("https?://[%w-._~:/?#%[%]@!$&'()*+,;=%%]+")
+	if url then
+		vim.ui.open(url)
+	else
+		print("No URL found on this line")
+	end
+end, { desc = "Open URL under cursor" })

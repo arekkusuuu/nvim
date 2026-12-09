@@ -7,7 +7,7 @@ require("colorizer").setup({
 		"*",
 		"!nvim-pack",
 		"!mason",
-		"!TelescopePrompt",
+		"!snacks_picker_input",
 		"!trouble",
 		css = { names = true },
 		scss = { names = true },

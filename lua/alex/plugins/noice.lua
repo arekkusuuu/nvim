@@ -1,14 +1,6 @@
 vim.pack.add({
 	"https://github.com/folke/noice.nvim",
 	"https://github.com/MunifTanjim/nui.nvim",
-	"https://github.com/rcarriga/nvim-notify",
-})
-
-require("notify").setup({
-	max_width = 40,
-	max_height = 3,
-	render = "wrapped-compact",
-	stages = "fade",
 })
 
 require("noice").setup({
