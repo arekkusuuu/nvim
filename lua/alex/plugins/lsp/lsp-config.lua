@@ -1,6 +1,5 @@
 vim.pack.add({
 	"https://github.com/neovim/nvim-lspconfig",
-	"https://github.com/hrsh7th/cmp-nvim-lsp",
 	"https://github.com/antosha417/nvim-lsp-file-operations",
 	"https://github.com/b0o/schemastore.nvim",
 })
@@ -42,7 +41,7 @@ vim.diagnostic.config({
 	float = { border = "rounded", source = true, wrap = true, max_width = 80 },
 })
 
-vim.lsp.config("*", { capabilities = require("cmp_nvim_lsp").default_capabilities() })
+vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 
 local eslint_fix_group = vim.api.nvim_create_augroup("alex-eslint-fix", { clear = true })
 

@@ -4,16 +4,17 @@ vim.pack.add({
 })
 
 require("noice").setup({
+	-- Same look as blink's doc window: no border, NormalFloat bg.
+	views = { hover = { border = { style = "none", padding = { 0, 1 } } } },
 	cmdline = { view = "cmdline" },
 	lsp = {
+		signature = { enabled = false },
 		override = {
 			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
 			["vim.lsp.util.stylize_markdown"] = true,
-			["cmp.entry.get_documentation"] = true,
 		},
 	},
 	presets = {
-		lsp_doc_border = true,
 		long_message_to_split = true,
 	},
 	routes = {

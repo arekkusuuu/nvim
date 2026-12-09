@@ -23,7 +23,6 @@ local deferred = {
 	["image-support"] = ui,
 	modicator = ui,
 	noice = ui,
-	["nvim-cmp"] = ui,
 	["nvim-ts-autotag"] = ui,
 	["nvim-ufo"] = ui,
 	["render-markdown"] = ui,
@@ -31,7 +30,6 @@ local deferred = {
 	surround = ui,
 	["todo-comments"] = ui,
 	trouble = ui,
-	wilder = ui,
 }
 
 local function load(mod)

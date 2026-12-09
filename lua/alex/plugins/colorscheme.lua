@@ -1,13 +1,6 @@
 vim.pack.add({
 	"https://github.com/folke/tokyonight.nvim",
 	{ src = "https://github.com/catppuccin/nvim", name = "catppuccin" },
-	"https://github.com/gbprod/nord.nvim",
-	"https://github.com/ellisonleao/gruvbox.nvim",
-	{ src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-	"https://github.com/Mofiqul/dracula.nvim",
-	"https://github.com/olimorris/onedarkpro.nvim",
-	"https://github.com/rafamadriz/neon",
-	"https://github.com/rebelot/kanagawa.nvim",
 })
 
 local function on_load(pattern, setup)
@@ -78,46 +71,5 @@ on_load("catppuccin*", function()
 		color_overrides = {},
 		custom_highlights = {},
 		auto_integrations = true,
-	})
-end)
-
-on_load("nord", function()
-	require("nord").setup({
-		transparent = false,
-		styles = { comments = { italic = true } },
-	})
-end)
-
-on_load("gruvbox", function()
-	require("gruvbox").setup({
-		contrast = "",
-		transparent_mode = false,
-	})
-end)
-
-on_load("rose-pine*", function()
-	require("rose-pine").setup({
-		variant = "main",
-		styles = { transparency = false },
-	})
-end)
-
-on_load("dracula*", function()
-	require("dracula").setup({
-		transparent_bg = false,
-		italic_comment = true,
-	})
-end)
-
-on_load({ "onedark*", "onelight", "vaporwave" }, function()
-	require("onedarkpro").setup({
-		options = { transparency = false },
-	})
-end)
-
-on_load("kanagawa*", function()
-	require("kanagawa").setup({
-		transparent = false,
-		theme = "wave",
 	})
 end)

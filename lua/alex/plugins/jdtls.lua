@@ -2,7 +2,6 @@ vim.pack.add({
 	"https://github.com/mfussenegger/nvim-jdtls",
 	"https://github.com/williamboman/mason.nvim",
 	"https://github.com/mfussenegger/nvim-dap",
-	"https://github.com/hrsh7th/cmp-nvim-lsp",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -44,7 +43,7 @@ vim.api.nvim_create_autocmd("FileType", {
 			return (vim.fn.has("mac") == 1 and "config_mac" or "config_linux") .. suffix
 		end)()
 
-		local capabilities = require("cmp_nvim_lsp").default_capabilities()
+		local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 		local on_attach = function(client, bufnr)
 			client.server_capabilities.documentFormattingProvider = false
