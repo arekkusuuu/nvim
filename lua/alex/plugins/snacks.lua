@@ -2,6 +2,11 @@ vim.pack.add({
 	"https://github.com/folke/snacks.nvim",
 })
 
+-- Rex speaks the kitty graphics protocol (libghostty) but snacks only detects kitty/ghostty/wezterm
+if vim.env.TERM_PROGRAM == "rex" and not vim.env.SNACKS_GHOSTTY then
+	vim.env.SNACKS_GHOSTTY = "1"
+end
+
 local header = [[
                                               
        ████ ██████           █████      ██
