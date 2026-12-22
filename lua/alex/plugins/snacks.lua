@@ -140,32 +140,6 @@ map("n", "<leader>fn", function() Snacks.notifier.show_history() end, { desc = "
 map("n", "<leader>lg", function() Snacks.lazygit() end, { desc = "Open lazygit" })
 map("n", "<leader>sm", function() Snacks.zen.zoom() end, { desc = "Maximize/minimize a split" })
 
--- Set per call, not in `terminal.win`: that one is also inherited by lazygit's float.
-local term_win = { position = "bottom", height = 15 }
-map("n", "<leader>tt", function()
-	Snacks.terminal.toggle(nil, { count = vim.v.count1, win = term_win })
-end, { desc = "Toggle terminal" })
-for i = 1, 4 do
-	map("n", "<leader>t" .. i, function()
-		Snacks.terminal.toggle(nil, { count = i, win = term_win })
-	end, { desc = "Toggle terminal " .. i })
-end
-
-vim.api.nvim_create_autocmd("TermOpen", {
-	pattern = "term://*",
-	callback = function(ev)
-		if vim.api.nvim_buf_get_name(ev.buf):match("lazygit") then
-			return
-		end
-		local opts = { buffer = ev.buf }
-		map("t", "<C-h>", [[<Cmd>wincmd h<CR>]], opts)
-		map("t", "<C-j>", [[<Cmd>wincmd j<CR>]], opts)
-		map("t", "<C-k>", [[<Cmd>wincmd k<CR>]], opts)
-		map("t", "<C-l>", [[<Cmd>wincmd l<CR>]], opts)
-		map("t", "<C-w>", [[<C-\><C-n><C-w>]], opts)
-	end,
-})
-
 local no_doc_images = {
 	html = true,
 	css = true,
