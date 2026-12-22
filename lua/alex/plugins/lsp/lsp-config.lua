@@ -142,19 +142,26 @@ vim.lsp.config("ts_ls", {
 	},
 })
 
--- TypeScript 7 (native) ships no tsserver: its projects get `tsc --lsp`, the others ts_ls.
-local function native_typescript(bufnr)
-	local dir = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))
-	local modules = vim.fs.find("node_modules", { path = dir, upward = true, type = "directory" })[1]
-	local ok, pkg = pcall(vim.fn.readfile, (modules or "") .. "/typescript/package.json")
+-- TypeScript 7 (native) ships no tsserver: its projects, and those with @typescript/native-preview (tsgo),
+-- get the native `--lsp` server, the others ts_ls.
+local function native_typescript(path)
+	local modules = vim.fs.find("node_modules", { path = path, upward = true, type = "directory" })[1]
+	if not modules then
+		return nil
+	end
+	local ok, pkg = pcall(vim.fn.readfile, modules .. "/typescript/package.json")
 	local version = ok and vim.version.parse(vim.json.decode(table.concat(pkg)).version)
-	return version and version.major >= 7 or false
+	if version and version.major >= 7 then
+		return modules .. "/.bin/tsc"
+	end
+	local tsgo = modules .. "/.bin/tsgo"
+	return vim.fn.executable(tsgo) == 1 and tsgo or nil
 end
 for name, native in pairs({ ts_ls = false, tsc = true }) do
 	local root_dir = vim.lsp.config[name].root_dir
 	vim.lsp.config(name, {
 		root_dir = function(bufnr, on_dir)
-			if native_typescript(bufnr) == native then
+			if (native_typescript(vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr))) ~= nil) == native then
 				root_dir(bufnr, on_dir)
 			end
 		end,
@@ -163,8 +170,8 @@ end
 vim.lsp.config("tsc", {
 	-- lspconfig's own cmd falls back to the global tsc: its binary cache is not shared with root_dir.
 	cmd = function(dispatchers, config)
-		local bin = vim.fs.joinpath(config.root_dir, "node_modules/.bin/tsc")
-		return vim.lsp.rpc.start({ vim.fn.executable(bin) == 1 and bin or "tsc", "--lsp", "--stdio" }, dispatchers)
+		local bin = native_typescript(config.root_dir .. "/x") or "tsc"
+		return vim.lsp.rpc.start({ bin, "--lsp", "--stdio" }, dispatchers)
 	end,
 })
 
@@ -318,19 +325,6 @@ vim.lsp.config("yamlls", {
 	end,
 })
 
-vim.lsp.config("taplo", {
-	settings = {
-		evenBetterToml = {
-			schema = {
-				associations = {
-					["Cargo\\.toml$"] = "https://www.schemastore.org/cargo.json",
-					["pyproject\\.toml$"] = "https://www.schemastore.org/pyproject.json",
-				},
-			},
-		},
-	},
-})
-
 vim.lsp.enable({
 	"clangd",
 	"lua_ls",
@@ -348,7 +342,7 @@ vim.lsp.enable({
 	"dockerls",
 	"docker_compose_language_service",
 	"yamlls",
-	"taplo",
+	"tombi",
 	"terraformls",
 	"astro",
 	"marksman",

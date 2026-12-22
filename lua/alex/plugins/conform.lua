@@ -23,6 +23,7 @@ conform.setup({
 		markdown = { "prettierd" },
 		prisma = { "prisma_format" },
 		astro = { "biome", "prettierd_project", stop_after_first = true },
+		toml = { "tombi" },
 		terraform = { "terraform_fmt" },
 		["terraform-vars"] = { "terraform_fmt" },
 	},

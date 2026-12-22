@@ -33,7 +33,7 @@ require("mason-tool-installer").setup({
 		"dockerfile-language-server",
 		"docker-compose-language-service",
 		"yaml-language-server",
-		"taplo",
+		"tombi",
 		"terraform-ls",
 		"astro-language-server",
 		"jdtls",
